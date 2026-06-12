@@ -43,9 +43,9 @@ const Header = () => {
   };
 
   const goToReportWizard = () => {
-    closeMenu();
-    window.location.href = REPORTS_URL;
-  };
+  closeMenu();
+  navigate("/reportar-estafa");
+};
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border shadow-soft">
