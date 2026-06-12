@@ -4,6 +4,7 @@ import { ArrowLeft, Loader2, AlertCircle, ShieldAlert } from "lucide-react";
 
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
+import { API_URL } from "@/lib/config";
 import heroImage from "@/assets/hero-cyber.jpg";
 
 interface FraudReport {
@@ -22,8 +23,7 @@ const ReportsList = () => {
   useEffect(() => {
     const fetchReports = async () => {
       try {
-        // Consumir el endpoint GET en el puerto HTTP directo de tu consola
-const response = await fetch("https://examenfinalprograiv.runasp.net/api/fraud");        
+        const response = await fetch(`${API_URL}/fraud`);
         if (!response.ok) {
           throw new Error("No se pudieron cargar los reportes del sistema.");
         }

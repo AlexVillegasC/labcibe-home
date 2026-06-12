@@ -4,6 +4,7 @@ import { ArrowLeft, Send, AlertCircle, CheckCircle, Loader2 } from "lucide-react
 
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
+import { API_URL } from "@/lib/config";
 import heroImage from "@/assets/hero-cyber.jpg";
 
 const UnderConstruction = () => {
@@ -39,9 +40,7 @@ const UnderConstruction = () => {
     };
 
     try {
-      const response = await fetch(
-        "https://examenfinalprograiv.runasp.net/api/fraud",
-        {
+      const response = await fetch(`${API_URL}/fraud`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
