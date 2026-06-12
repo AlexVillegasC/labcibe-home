@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  VITE_API_URL = "http://examenprogra4.runasp.net"
+  VITE_REPORTS_URL = "/reportar-estafa"
+
+# React Router — rutas del SPA
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
