@@ -5,6 +5,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
+import StatusMessage from "@/components/ui/StatusMessage";
 import { submitFraudReport } from "@/lib/frauds";
 
 const emptyForm = {
@@ -229,17 +230,22 @@ const ReportFraud = () => {
                 />
               </div>
 
+              {submitting && (
+                <StatusMessage
+                  variant="loading"
+                  message="Enviando su reporte, por favor espere..."
+                />
+              )}
+
               {submitError && (
-                <p className="text-sm text-destructive" role="alert">
-                  {submitError}
-                </p>
+                <StatusMessage variant="error" message={submitError} />
               )}
 
               {success && (
-                <p className="text-sm text-green-600" role="status">
-                  Reporte enviado correctamente. Gracias por contribuir a la
-                  seguridad digital.
-                </p>
+                <StatusMessage
+                  variant="success"
+                  message="Reporte enviado correctamente. Gracias por contribuir a la seguridad digital."
+                />
               )}
 
               <Button
