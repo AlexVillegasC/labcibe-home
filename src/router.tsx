@@ -3,6 +3,8 @@ import Landing from "@/pages/Landing";
 import NotFound from "@/pages/NotFound";
 import UnderConstruction from "@/pages/UnderConstruction";
 
+import ReportsList from "@/pages/ReportsList"; 
+
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -11,6 +13,10 @@ export const router = createBrowserRouter([
   {
     path: "/reportar-estafa",
     element: <UnderConstruction />,
+  },
+  {
+    path: "/reportes",
+    element: <ReportsList />,
   },
   {
     path: "*",
